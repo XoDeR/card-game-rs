@@ -26,7 +26,7 @@ impl Player {
         self.hand.extend(cards);
     }
 
-    fn play_from_cards(&self, top_card: &Card, cards: Cards) -> Play {
+    pub fn play_from_cards(&self, top_card: &Card, cards: Cards) -> Play {
         debug_assert!(!cards.is_empty());
         let legal_cards = filter_legal_cards(cards, *top_card);
         match legal_cards.is_empty() {
@@ -51,7 +51,7 @@ impl Player {
 
         // one card left
         if card.is_some() && self.hand.len() == 1 {
-            println!("{:?} has 1 card remaining!", self.name);
+            println!("{} has 1 card remaining!", self.name);
         }
 
         card

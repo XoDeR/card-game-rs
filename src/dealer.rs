@@ -1,4 +1,4 @@
-use crate::card::{Suit, Value, Card};
+use crate::card::{Card};
 use crate::types::{Cards, Deck};
 use crate::game::{N_CARDS};
 use crate::deck::{generate_deck};
@@ -16,11 +16,11 @@ impl Dealer {
         Self { deck, pile }
     }
 
-    fn draw(&mut self, n_cards: usize) -> Cards {
+    pub fn draw(&mut self, n_cards: usize) -> Cards {
         let n_available = self.deck.len();
 
         // check there are enough cards in deck
-        debug_assert!(n_cards < (n_available - 1));
+        debug_assert!(n_cards <= n_available);
         self.draw_from_deck(n_cards)
     }
 
@@ -46,7 +46,7 @@ impl Dealer {
         hands
     }
 
-    fn discard(&mut self, card: Card) {
+    pub fn discard(&mut self, card: Card) {
         self.pile.push(card);
     }
 
@@ -57,6 +57,10 @@ impl Dealer {
 
     pub fn top_card(&self) -> Card {
         *self.pile.last().expect("empty pile")
+    }
+
+    pub fn deck_empty(&self) -> bool {
+        self.deck.is_empty()
     }
 }
 

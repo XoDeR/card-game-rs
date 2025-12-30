@@ -6,19 +6,20 @@ use crate::deck::DisplayHand;
 pub struct PlayerCycle {
     players: Players,
     pub cycle: Cycle,
+    pub no_move_counter: u32,
 }
 
 impl PlayerCycle {
     pub fn new(n_players: usize) -> Self {
         let players = generate_players(n_players);
         let cycle = Cycle::new(n_players);
-        Self { players, cycle }
+        Self { players, cycle, no_move_counter: 0, }
     }
 
     pub fn next(&mut self) -> &mut Player {
         let index = self.cycle.next().expect("no cycle values");
         let player = self.players.get_mut(index).expect("no players");
-        println!("Turn: {} | Player: {}", self.cycle.turn(), player.name,);
+        //println!("Turn: {} | Player: {}", self.cycle.turn(), player.name,);
         player
     }
 
