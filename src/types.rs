@@ -1,6 +1,6 @@
 use std::collections::VecDeque;
 
-use crate::card::{Suit, Value, Card};
+use crate::card::{Card};
 use crate::player::Player;
 
 pub type Cards = Vec<Card>;

@@ -3,7 +3,6 @@ use crate::game::N_CARDS;
 use crate::card::{Suit, Value, Card, fmt_card};
 
 use std::fmt;
-use strum::IntoEnumIterator;
 use rand::seq::SliceRandom;
 
 use std::collections::VecDeque;

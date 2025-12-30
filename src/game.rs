@@ -1,4 +1,4 @@
-use crate::card::{Suit, Value, Card};
+use crate::card::{Suit, Value};
 use crate::dealer::{Dealer};
 use crate::deck::{DisplayDeck};
 use crate::player_cycle::{PlayerCycle};
